@@ -33,11 +33,18 @@
  */
 package fr.paris.lutece.plugins.regularexpression.business;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.Test;
+
 import fr.paris.lutece.plugins.regularexpression.service.RegularExpressionPlugin;
+import fr.paris.lutece.plugins.regularexpression.service.RegularExpressionService;
 import fr.paris.lutece.portal.business.regularexpression.RegularExpression;
 import fr.paris.lutece.portal.service.plugin.Plugin;
 import fr.paris.lutece.portal.service.plugin.PluginService;
 import fr.paris.lutece.test.LuteceTestCase;
+import jakarta.enterprise.inject.spi.CDI;
 
 public class RegularExpressionBusinessTest extends LuteceTestCase
 {
@@ -80,5 +87,28 @@ public class RegularExpressionBusinessTest extends LuteceTestCase
 
         loaded = RegularExpressionHome.findByPrimaryKey( reg.getIdExpression( ), _plugin );
         assertNull( loaded );
+    }
+
+    /**
+     * The Email expression of the init script holds no backslash (each database reads them differently) and checks an address
+     */
+    @Test
+    public void testDefaultEmailExpression( )
+    {
+        RegularExpression email = RegularExpressionHome.getList( _plugin ).stream( ).filter( r -> "Email".equals( r.getTitle( ) ) ).findFirst( ).orElseThrow( );
+        RegularExpressionService service = CDI.current( ).select( RegularExpressionService.class ).get( );
+
+        assertFalse( email.getValue( ).contains( "\\" ) );
+        for ( String strValid : new String [ ] { "", email.getValidExemple( ), "test@example.org", "first.last-name_1@sub-domain.example.org",
+                "name@example.paris", "name+tag@example.org", "o'neil@example.org", "a`b{c}|d~e^f@example.org", "_name_@example.org",
+                "name@xn--caf-dma.example.photography" } )
+        {
+            assertTrue( service.isMatches( strValid, email ), strValid );
+        }
+        for ( String strInvalid : new String [ ] { "test.example.org", "test@example", "te st@example.org", "a@b@example.org", "@example.org", "test@",
+                "test@-example.org", "test@example-.org", "test@example..org", "test@example.org.", "<b>@example.org", "a\\b@example.org" } )
+        {
+            assertFalse( service.isMatches( strInvalid, email ), strInvalid );
+        }
     }
 }
