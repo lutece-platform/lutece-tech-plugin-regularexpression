@@ -41,7 +41,8 @@ import fr.paris.lutece.portal.service.plugin.Plugin;
 import fr.paris.lutece.portal.service.plugin.PluginService;
 import fr.paris.lutece.portal.service.regularexpression.IRegularExpressionService;
 import jakarta.enterprise.context.ApplicationScoped;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.List;
 import java.util.regex.Matcher;
@@ -56,6 +57,7 @@ import java.util.regex.PatternSyntaxException;
 @ApplicationScoped
 public class RegularExpressionService implements IRegularExpressionService
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     /**
      * return false if the pattern is invalid
      * 
@@ -190,7 +192,7 @@ public class RegularExpressionService implements IRegularExpressionService
 	        }
 	        catch( RichTextParsingException e )
 	        {
-	            AppLogService.error( e.getMessage( ), e );
+	            LOGGER.error( "The message of the regular expression {} cannot be converted to HTML", nKey, e );
 	        }
 	    }
 	    
@@ -233,7 +235,7 @@ public class RegularExpressionService implements IRegularExpressionService
                 }
                 catch( RichTextParsingException e )
                 {
-                    AppLogService.error( e.getMessage( ), e );
+                    LOGGER.error( "The message of the regular expression {} cannot be converted to HTML", regularExpression.getIdExpression( ), e );
                 }
             } );
         }

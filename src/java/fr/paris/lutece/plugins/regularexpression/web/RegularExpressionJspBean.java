@@ -44,7 +44,8 @@ import fr.paris.lutece.portal.service.plugin.Plugin;
 import fr.paris.lutece.portal.service.regularexpression.IRegularExpressionService;
 import fr.paris.lutece.portal.service.regularexpression.RegularExpressionRemovalListenerService;
 import fr.paris.lutece.portal.service.template.AppTemplateService;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.portal.service.util.AppPathService;
 import fr.paris.lutece.portal.service.util.AppPropertiesService;
 import fr.paris.lutece.portal.web.admin.PluginAdminPageJspBean;
@@ -73,6 +74,7 @@ import org.apache.commons.lang3.StringUtils;
 @Named
 public class RegularExpressionJspBean extends PluginAdminPageJspBean
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     private static final long serialVersionUID = 4005299802051287019L;
 
     public static final String RIGHT_REGULAR_EXPRESSION_MANAGEMENT = "REGULAR_EXPRESSION_MANAGEMENT";
@@ -231,7 +233,7 @@ public class RegularExpressionJspBean extends PluginAdminPageJspBean
             }
             catch( NumberFormatException ne )
             {
-                AppLogService.error( ne );
+                LOGGER.debug( "The id of the regular expression is not a number" );
 
                 return getManageRegularExpression( request );
             }
@@ -274,7 +276,7 @@ public class RegularExpressionJspBean extends PluginAdminPageJspBean
             }
             catch( NumberFormatException ne )
             {
-                AppLogService.error( ne );
+                LOGGER.debug( "The id of the regular expression is not a number" );
 
                 return getJspManageRegularExpression( request );
             }
@@ -343,7 +345,7 @@ public class RegularExpressionJspBean extends PluginAdminPageJspBean
             }
             catch( NumberFormatException ne )
             {
-                AppLogService.error( ne );
+                LOGGER.debug( "The id of the regular expression is not a number" );
             }
         }
 

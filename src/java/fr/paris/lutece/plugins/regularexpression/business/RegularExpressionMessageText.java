@@ -37,7 +37,8 @@ import java.util.regex.Pattern;
 
 import fr.paris.lutece.portal.service.editor.RichTextContentService;
 import fr.paris.lutece.portal.service.editor.RichTextParsingException;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * The information and error messages of an expression are plain text (LUT-34103): the forms that validate a field with the
@@ -46,6 +47,7 @@ import fr.paris.lutece.portal.service.util.AppLogService;
  */
 public final class RegularExpressionMessageText
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     private static final Pattern EDITOR_HTML = Pattern.compile(
             "(?is).*<\\s*/?\\s*(p|br|div|span|strong|em|b|i|u|s|ul|ol|li|a|h[1-6]|blockquote|pre|code|table|tbody|thead|tr|td|th|sub|sup|hr|img|font)\\b[^>]*>.*" );
 
@@ -76,7 +78,7 @@ public final class RegularExpressionMessageText
         }
         catch( RichTextParsingException e )
         {
-            AppLogService.error( "Unable to read a regular expression message as text", e );
+            LOGGER.error( "Unable to read a regular expression message as text", e );
             return strMessage;
         }
     }
