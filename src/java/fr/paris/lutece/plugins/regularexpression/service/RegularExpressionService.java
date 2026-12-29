@@ -33,6 +33,7 @@
  */
 package fr.paris.lutece.plugins.regularexpression.service;
 
+import fr.paris.lutece.portal.service.util.RepeatedErrorLog;
 import fr.paris.lutece.plugins.regularexpression.business.RegularExpressionHome;
 import fr.paris.lutece.portal.business.regularexpression.RegularExpression;
 import fr.paris.lutece.portal.service.editor.RichTextContentService;
@@ -57,6 +58,7 @@ import java.util.regex.PatternSyntaxException;
 @ApplicationScoped
 public class RegularExpressionService implements IRegularExpressionService
 {
+    private static final RepeatedErrorLog INVALID_EXPRESSIONS = new RepeatedErrorLog( LogManager.getLogger( ) );
     private static final Logger LOGGER = LogManager.getLogger( );
     /**
      * return false if the pattern is invalid
@@ -119,6 +121,8 @@ public class RegularExpressionService implements IRegularExpressionService
         }
         catch( PatternSyntaxException exception )
         {
+            INVALID_EXPRESSIONS.errorWithoutException( "pattern." + strPattern,
+                    "The regular expression " + strPattern + " is not valid, every value is refused: " + exception.getDescription( ) );
             return false;
         }
 
@@ -146,6 +150,8 @@ public class RegularExpressionService implements IRegularExpressionService
         }
         catch( PatternSyntaxException exception )
         {
+            INVALID_EXPRESSIONS.errorWithoutException( "id." + regularExpression.getIdExpression( ),
+                    "The regular expression " + regularExpression.getIdExpression( ) + " is not valid, every value is refused: " + exception.getDescription( ) );
             return false;
         }
 
